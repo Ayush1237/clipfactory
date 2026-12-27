@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-echo "== ClipFactory SETUP (one time, ~10-15 min) =="
+echo "== ClipFactory SETUP - by Sky Developers (one time, ~10-15 min) =="
 
 PY=""
 for c in python3.12 python3.11 python3.13 python3; do

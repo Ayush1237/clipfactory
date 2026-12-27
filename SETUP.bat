@@ -5,7 +5,8 @@ cd /d "%~dp0"
 set PYTHONUTF8=1
 echo.
 echo  ==============================================================
-echo    ClipFactory SETUP  (one time, about 10-15 minutes)
+echo    ClipFactory SETUP  -  by Sky Developers
+echo    One time, about 10-15 minutes.
 echo    Keep this window open. Internet needed.
 echo  ==============================================================
 echo.

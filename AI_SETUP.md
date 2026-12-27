@@ -1,4 +1,5 @@
 # Set up ClipFactory with an AI assistant
+*ClipFactory by Sky Developers*
 
 You can hand the whole setup to an AI coding assistant such as **Claude Code** or **Antigravity**. It installs everything and walks you through the logins. You only click "Allow" on websites and paste what it asks for.
 
@@ -24,6 +25,7 @@ Install everything, then guide me through connecting my accounts one step at a t
 You are setting up ClipFactory for a non-technical user. The software is finished and tested: **do not rewrite or refactor code.** Your job is to install it, fill in the configuration, connect the accounts and start it. Keep messages short and give the user one action at a time, with the exact link to open.
 
 ### Ground rules
+- Keep the "Sky Developers" credits (LICENSE copyright line, README, guides, wizard banners). Do not remove or rename them.
 - Never print, echo or repeat secrets (API keys, tokens, `.env` contents, files in `secrets/`). Write them to files; confirm with "[saved]".
 - Never commit or upload `.env`, `secrets/`, `config/config.yaml` or `data/`.
 - Posting uses only official APIs. Never add browser automation for Instagram or YouTube.
@@ -101,3 +103,6 @@ Single video: `PY -m clipfactory.cli add-url <url> --profile <profile> --rights 
 Tell them: keep the laptop plugged in; `run_night.bat` restarts it; Telegram `/status`, `/pause`, `/resume`, `/report`; `DOCTOR.bat` when something looks wrong; `TUNING.md` to improve clips.
 
 For later fixes or changes, follow `AGENTS.md`.
+
+---
+ClipFactory · Made with ❤️ by **Sky Developers** · free & open source (MIT) · https://github.com/Ayush1237/clipfactory

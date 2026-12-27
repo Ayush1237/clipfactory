@@ -1,6 +1,8 @@
 # ClipFactory
 
-**Free & open source.** Long videos and live streams → finished reels → posted to Instagram and YouTube Shorts, automatically, every day.
+**by Sky Developers** · free & open source
+
+Long videos and live streams → finished reels → posted to Instagram and YouTube Shorts, automatically, every day.
 
 ClipFactory runs on your own laptop or PC. An AI watches each video, picks the best moments, edits them into 9:16 reels with animated captions, a hook, zooms, sound effects and creator credit, and posts them at your time slots through the official Instagram and YouTube APIs. You control everything from Telegram on your phone.
 

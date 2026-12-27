@@ -1,4 +1,4 @@
-"""ClipFactory GO: one-file setup + launch wizard (Windows-friendly).
+"""ClipFactory GO (by Sky Developers): one-file setup + launch wizard (Windows-friendly).
 
 Double-click GO.bat (or run: .venv\\Scripts\\python GO.py). Every step can be re-run; finished steps are marked [OK].
 It opens the right web pages, you click/copy, it saves keys, logs in, verifies, and starts the night run.
@@ -434,7 +434,7 @@ def do_telegram():
     env_set("TELEGRAM_OWNER_CHAT_ID", chat)
     import requests
     requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                  data={"chat_id": chat, "text": "ClipFactory connected. Send /status anytime."}, timeout=30)
+                  data={"chat_id": chat, "text": "ClipFactory (by Sky Developers) connected. Send /status anytime."}, timeout=30)
     line("  [OK] Telegram connected. Check your phone.")
 
 
@@ -666,7 +666,7 @@ def main():
         STEPS[int(sys.argv[sys.argv.index("--step") + 1]) - 1][2]()
         return
     while True:
-        title(f"ClipFactory GO   ({REPO})")
+        title(f"ClipFactory GO  ·  by Sky Developers   ({REPO})")
         for i, (name, ok, _) in enumerate(STEPS, 1):
             line(f"  {i}. {status(ok)} {name}")
         line("  A. Do all missing steps in order (recommended)")

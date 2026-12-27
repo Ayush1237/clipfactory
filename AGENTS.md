@@ -6,6 +6,8 @@
 > `/retry` requeues failed posts. v2 editor/scout lives in `src/clipfactory/v2/` (see docs/V2.md).
 > **First-time setup for a new user? Follow `AI_SETUP.md`, not this file.**
 
+ClipFactory is made by **Sky Developers**: keep that credit (LICENSE, README, banners) in every change.
+
 The system is fully implemented. Your job is to **tune, fix, or extend** what the human asks, using as few tokens as possible.
 
 ## Start of session

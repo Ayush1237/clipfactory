@@ -24,7 +24,7 @@ def _c(level: str, name: str, detail: str = "", fix: str = "") -> dict:
 
 
 def check_runtime() -> list[dict]:
-    out = [_c("info", "version", f"{VERSION} · Python {sys.version.split()[0]} · {sys.platform}")]
+    out = [_c("info", "version", f"{VERSION} (by Sky Developers) · Python {sys.version.split()[0]} · {sys.platform}")]
     if sys.version_info < (3, 10):
         out.append(_c("fail", "python", sys.version.split()[0], "Install Python 3.11+"))
     for tool in ("ffmpeg", "ffprobe"):
