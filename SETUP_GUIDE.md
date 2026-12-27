@@ -1,5 +1,5 @@
 # ClipFactory Setup Guide
-*by Sky Developers*
+*by Sky Developers · Instagram @mashiya.1237* · [PDF version](setup-guide/ClipFactory-Setup-Guide.pdf)
 
 ClipFactory turns long videos and live streams into short reels and posts them to Instagram (and YouTube Shorts) by itself, every day.
 
@@ -147,4 +147,4 @@ To test the editing on any video without posting:
 `.env` and the `secrets\` folder hold your passwords and tokens. Never send them to anyone, never upload them, never show them in a screenshot.
 
 ---
-ClipFactory · Made with ❤️ by **Sky Developers** · free & open source (MIT) · https://github.com/Ayush1237/clipfactory
+ClipFactory · Made with ❤️ by **Sky Developers** · Instagram [@mashiya.1237](https://instagram.com/mashiya.1237) · free & open source (MIT) · https://github.com/Ayush1237/clipfactory

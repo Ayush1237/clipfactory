@@ -669,7 +669,7 @@ def main():
         STEPS[int(sys.argv[sys.argv.index("--step") + 1]) - 1][2]()
         return
     while True:
-        title(f"ClipFactory GO  ·  by Sky Developers   ({REPO})")
+        title(f"ClipFactory GO  ·  by Sky Developers  ·  Instagram @mashiya.1237   ({REPO})")
         for i, (name, ok, _) in enumerate(STEPS, 1):
             line(f"  {i}. {status(ok)} {name}")
         line("  A. Do all missing steps in order (recommended)")

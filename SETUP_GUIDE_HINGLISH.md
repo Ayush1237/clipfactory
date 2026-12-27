@@ -1,5 +1,5 @@
 # ClipFactory Setup (Hinglish, short version)
-*by Sky Developers*
+*by Sky Developers · Instagram @mashiya.1237* · [PDF guide](setup-guide/ClipFactory-Setup-Guide.pdf)
 
 ClipFactory lambi videos aur live streams se khud reels banata hai aur Instagram (aur YouTube Shorts) pe roz post karta hai.
 Yeh bilkul **free** hai (open source).
@@ -59,4 +59,4 @@ Sirf yeh clip karo: **clipping campaign** (creator paise deta hai clip karne ke)
 **`.env` file aur `secrets` folder kabhi kisi ko mat bhejna.** Inme tumhare passwords/tokens hain.
 
 ---
-ClipFactory · Made with ❤️ by **Sky Developers** · free & open source (MIT) · https://github.com/Ayush1237/clipfactory
+ClipFactory · Made with ❤️ by **Sky Developers** · Instagram [@mashiya.1237](https://instagram.com/mashiya.1237) · free & open source (MIT) · https://github.com/Ayush1237/clipfactory

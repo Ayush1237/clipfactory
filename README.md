@@ -1,6 +1,8 @@
 # ClipFactory
 
-**by Sky Developers** · free & open source
+**by Sky Developers** · free & open source · Instagram [@mashiya.1237](https://instagram.com/mashiya.1237)
+
+📘 **[Download the setup guide (PDF)](setup-guide/ClipFactory-Setup-Guide.pdf)**
 
 Long videos and live streams → finished reels → posted to Instagram and YouTube Shorts, automatically, every day.
 
@@ -10,6 +12,7 @@ ClipFactory runs on your own laptop or PC. An AI watches each video, picks the b
 
 | You want to... | Open |
 |---|---|
+| Read the illustrated setup guide (PDF, 9 pages) | **[setup-guide/](setup-guide/)** |
 | Set it up yourself (no coding needed, ~1 hour) | **[SETUP_GUIDE.md](SETUP_GUIDE.md)** |
 | Hinglish mein setup guide | **[SETUP_GUIDE_HINGLISH.md](SETUP_GUIDE_HINGLISH.md)** |
 | Let Antigravity / Claude Code set it up for you: open the folder, type **`/setup`** | **[AI_SETUP.md](AI_SETUP.md)** |
@@ -51,7 +54,9 @@ Python 3.11+, ffmpeg. `pip install -r requirements.txt && pip install -e .` · C
 Read [AGENTS.md](AGENTS.md) before changing code, and [ARCHITECTURE.md](ARCHITECTURE.md) for the big picture.
 
 ---
-**Free and open source** under the [MIT License](LICENSE): use it, change it, share it. Made by Sky Developers.
+**Free and open source** under the [MIT License](LICENSE): use it, change it, share it.
+
+Made by **Sky Developers**. Follow **[@mashiya.1237](https://instagram.com/mashiya.1237)** on Instagram for updates. Want a website, automation or tool built? DM us there.
 Found a bug or have an idea? Open an [issue](https://github.com/Ayush1237/clipfactory/issues). Pull requests welcome.
 
 **Your responsibility:** only clip videos you have the rights to, and follow Instagram, YouTube and Meta rules ([docs/COMPLIANCE.md](docs/COMPLIANCE.md)).

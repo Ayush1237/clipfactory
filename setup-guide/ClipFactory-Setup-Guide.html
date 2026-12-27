@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipFactory Setup Guide by Sky Developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --studio: #E9EBEE;
+    --panel: #FFFFFF;
+    --ink: #000000;
+    --body: #2E3238;
+    --muted: #6A7079;
+    --line: #CDD1D6;
+    --caption: #FFE500;
+    --strike: #E5484D;
+    --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: #9AA0A8; color: var(--body);
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif; font-stretch: 100%;
+    font-size: 10.5pt; line-height: 1.5;
+  }
+  @page { size: A4; margin: 0; }
+
+  .page {
+    width: 210mm; height: 297mm; margin: 10mm auto; padding: 17mm 18mm 15mm;
+    background: var(--studio); position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  @media print { body { background: none; } .page { margin: 0; page-break-after: always; } }
+  @media screen and (max-width: 820px) {
+    .page { width: 100%; height: auto; min-height: 0; margin: 0 0 6px; padding: 9vw 6vw; }
+    .cover-grid, .two, .paths { grid-template-columns: 1fr !important; }
+  }
+
+  h1, h2, h3 { color: var(--ink); margin: 0; font-stretch: 125%; letter-spacing: -0.01em; }
+  h2 { font-size: 23pt; font-weight: 800; line-height: 1.05; margin-bottom: 5mm; }
+  h3 { font-size: 12.5pt; font-weight: 750; line-height: 1.2; margin-bottom: 1.6mm; }
+  p { margin: 0 0 3mm; max-width: 150mm; }
+  .lede { font-size: 12pt; color: var(--body); max-width: 140mm; margin-bottom: 7mm; }
+  strong { color: var(--ink); font-weight: 700; }
+  a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  code, .cmd { font-family: var(--mono); font-size: 9.4pt; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; color: var(--ink); }
+
+  /* page footer: product + maker + handle, on every page */
+  .foot {
+    margin-top: auto; padding-top: 4mm; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--muted);
+  }
+  .foot b { color: var(--ink); font-weight: 700; }
+
+  /* ---------------- cover ---------------- */
+  .cover { background: var(--ink); color: #D6D9DE; padding: 0; }
+  .cover-grid { display: grid; grid-template-columns: 1fr 86mm; gap: 10mm; padding: 20mm 18mm 0; }
+  .cover h1 { color: #fff; font-size: 58pt; font-weight: 900; line-height: .92; letter-spacing: -0.025em; margin: 6mm 0 8mm; }
+  .cover .sub { font-size: 14pt; line-height: 1.4; color: #fff; max-width: 92mm; margin-bottom: 10mm; }
+  .cover .facts { list-style: none; padding: 0; margin: 0; font-size: 10.5pt; }
+  .cover .facts li { padding: 2.4mm 0; border-top: 1px solid #2B2F35; max-width: 92mm; }
+  .cover .facts li:last-child { border-bottom: 1px solid #2B2F35; }
+  .maker { font-size: 10pt; color: #fff; font-stretch: 125%; font-weight: 700; }
+
+  /* the reel: a 9:16 frame laid out the way ClipFactory's reaction_pro style renders */
+  .reel { width: 86mm; height: 153mm; border-radius: 7mm; background: #000; border: 2.2mm solid #23272D;
+          position: relative; overflow: hidden; align-self: start; margin-top: 4mm; }
+  .reel .headline { position: absolute; top: 0; left: 0; right: 0; height: 26mm; padding: 7mm 4mm 0;
+          color: #fff; font-stretch: 125%; font-weight: 850; font-size: 12pt; line-height: 1.1; text-align: center; }
+  .reel .cam { position: absolute; top: 26mm; left: 0; right: 0; height: 44mm;
+          background: radial-gradient(circle at 50% 62%, #8A7766 0 10.5mm, transparent 10.7mm),
+                      radial-gradient(ellipse at 50% 118%, #4B5563 0 20mm, transparent 20.3mm),
+                      linear-gradient(#2A3240, #1C222C); }
+  .reel .game { position: absolute; top: 70mm; left: 0; right: 0; height: 58mm;
+          background: linear-gradient(170deg, #3E6B8C 0 38%, #C9925A 38% 41%, #5D7A3E 41% 100%); }
+  .reel .game::after { content: ""; position: absolute; left: 36mm; bottom: 14mm; width: 10mm; height: 6mm;
+          background: #C8323A; border-radius: 1.5mm; }
+  .reel .seam { position: absolute; top: 70mm; left: 0; right: 0; height: .6mm; background: #fff; opacity: .8; }
+  .reel .caption { position: absolute; top: 64mm; left: 0; right: 0; text-align: center; z-index: 2;
+          font-stretch: 125%; font-weight: 900; font-size: 16pt; color: #fff; line-height: 1.15;
+          text-shadow: 0 0 1.2mm #000, 0 0 2.5mm #000; }
+  .reel .caption mark { background: var(--caption); color: #000; text-shadow: none; padding: 0 1.4mm; border-radius: 1mm; }
+  .reel .credit { position: absolute; bottom: 9mm; left: 4mm; font-size: 6.5pt; color: #fff; opacity: .85; }
+  .reel .progress { position: absolute; bottom: 4.5mm; left: 4mm; right: 4mm; height: 1mm; background: #333; border-radius: 1mm; }
+  .reel .progress::before { content: ""; position: absolute; inset: 0 58% 0 0; background: var(--caption); border-radius: 1mm; }
+
+  .cover-foot { display: flex; justify-content: space-between; align-items: end; padding: 10mm 18mm 15mm;
+          border-top: 1px solid #2B2F35; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; padding: 0 18mm; margin: auto 0 10mm; counter-reset: h; }
+  .how div { counter-increment: h; color: #fff; font-size: 11pt; line-height: 1.35; }
+  .how div::before { content: counter(h); display: block; font-stretch: 125%; font-weight: 900; font-size: 22pt; color: var(--caption); margin-bottom: 1.5mm; }
+  .cover-foot .handle { font-size: 17pt; font-weight: 850; font-stretch: 125%; color: #fff; }
+  .cover-foot small { display: block; font-size: 9pt; color: #9AA0A8; margin-bottom: 1mm; }
+  .cover-foot .right { text-align: right; }
+
+  /* ---------------- content blocks ---------------- */
+  .panel { background: var(--panel); border-radius: 2mm; padding: 6mm 7mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  th { text-align: left; font-weight: 700; color: var(--ink); padding: 0 3mm 2mm 0; border-bottom: 1.5px solid var(--ink); }
+  td { padding: 2.3mm 3mm 2.3mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.k { color: var(--ink); font-weight: 650; white-space: nowrap; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+
+  /* real sequence: setup steps */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: 15mm 1fr; gap: 3mm; padding: 4.5mm 0;
+          border-top: 1px solid var(--line); }
+  .steps > li:first-child { border-top: 0; padding-top: 0; }
+  .steps > li::before { content: counter(s); font-stretch: 125%; font-weight: 900; font-size: 26pt; line-height: .9; color: var(--ink); }
+  .steps p:last-child { margin-bottom: 0; }
+  .steps.small > li { grid-template-columns: 10mm 1fr; padding: 3mm 0; }
+  .steps.small > li::before { font-size: 15pt; }
+
+  .term { background: #000; color: #E6E8EB; border-radius: 2mm; padding: 4mm 5mm; font-family: var(--mono);
+          font-size: 9pt; line-height: 1.55; white-space: pre; overflow: hidden; margin: 2mm 0 3mm; }
+  .term .ok { color: #7BE495; }
+  .term .y { color: var(--caption); }
+  .term .dim { color: #8B929B; }
+
+  .paths { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; }
+  .path { background: var(--panel); border-radius: 2mm; padding: 7mm; }
+  .path.best { background: #000; color: #D6D9DE; }
+  .path.best h3, .path.best strong { color: #fff; }
+  .path.best code { background: var(--caption); border-color: var(--caption); color: #000; font-weight: 700; }
+  .path .time { font-size: 9.5pt; color: var(--muted); margin-bottom: 4mm; }
+  .path.best .time { color: #9AA0A8; }
+  .path ol { margin: 0; padding-left: 5mm; }
+  .path li { margin-bottom: 2.2mm; }
+
+  .tip { border-left: 1.2mm solid var(--caption); background: var(--panel); padding: 3.5mm 5mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0; }
+  .tip p { margin: 0; }
+  .rule { border-left: 1.2mm solid var(--strike); background: var(--panel); padding: 5mm 6mm; border-radius: 0 2mm 2mm 0; }
+  .rule h3 { color: var(--strike); }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3mm; }
+  .chips span { background: var(--studio); border-radius: 1.2mm; padding: 1mm 2.6mm; font-size: 9.5pt; color: var(--ink); font-weight: 600; }
+
+  /* ---------------- back page: the maker ---------------- */
+  .back { background: var(--caption); color: #000; }
+  .back h2 { font-size: 40pt; font-weight: 900; line-height: .95; margin: 8mm 0 8mm; max-width: 150mm; }
+  .back p { font-size: 12.5pt; color: #000; max-width: 135mm; }
+  .back .offer { list-style: none; padding: 0; margin: 4mm 0 12mm; font-size: 12pt; }
+  .back .offer li { padding: 3mm 0; border-top: 1.5px solid #000; max-width: 140mm; }
+  .back .offer li:last-child { border-bottom: 1.5px solid #000; }
+  .back .dm { background: #000; color: #fff; border-radius: 2.5mm; padding: 9mm 10mm; margin-top: auto; }
+  .back .dm .row2 { margin-top: 7mm; padding-top: 5mm; border-top: 1px solid #2B2F35; }
+  .back .dm .big { font-size: 36pt; font-weight: 900; font-stretch: 125%; color: var(--caption); line-height: 1; }
+  .back .dm small { display: block; font-size: 10pt; color: #C9CDD2; margin-bottom: 2mm; }
+  .back .foot { border-top-color: #000; color: #000; margin-top: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================== 1. COVER ============================== -->
+<section class="page cover">
+  <div class="cover-grid">
+    <div>
+      <div class="maker">Sky Developers presents</div>
+      <h1>Clip<br>Factory</h1>
+      <p class="sub">Turn long videos into Instagram reels that edit and post themselves. The complete setup guide.</p>
+      <ul class="facts">
+        <li>Free and open source</li>
+        <li>Runs on your own Windows laptop or PC</li>
+        <li>No credit card, no coding</li>
+        <li>About 1 hour to set up, one time</li>
+      </ul>
+    </div>
+    <div class="reel" aria-label="Example of a reel made by ClipFactory">
+      <div class="headline">He didn't see<br>this coming</div>
+      <div class="cam"></div>
+      <div class="game"></div>
+      <div class="seam"></div>
+      <div class="caption">this is how the <mark>reel</mark><br>edits itself</div>
+      <div class="credit">Credit: creator name</div>
+      <div class="progress"></div>
+    </div>
+  </div>
+  <div class="how" aria-label="Setup in three steps">
+    <div>Download the free folder from GitHub</div>
+    <div>Open it in Antigravity and type <strong style="color:#fff">/setup</strong></div>
+    <div>Reels get edited and posted on your schedule</div>
+  </div>
+  <div class="cover-foot">
+    <div>
+      <small>Made by Sky Developers. Follow for updates</small>
+      <div class="handle">@mashiya.1237</div>
+    </div>
+    <div class="right">
+      <small>Download</small>
+      <div class="maker">github.com/Ayush1237/clipfactory</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 2. WHAT IT DOES ============================== -->
+<section class="page">
+  <h2>What ClipFactory does</h2>
+  <p class="lede">You give it creators or video links. It finds the best moments, edits them into vertical reels and posts them at your times, every day, while your laptop is on.</p>
+
+  <div class="panel" style="margin-bottom:6mm">
+    <table>
+      <tr><th style="width:38mm">Stage</th><th>What happens</th></tr>
+      <tr><td class="k">Find</td><td>Checks the creators you're allowed to clip for new videos and live streams, or takes any link you send it.</td></tr>
+      <tr><td class="k">Pick</td><td>Gemini AI (free tier) watches the video and chooses hooks, punchlines and reactions.</td></tr>
+      <tr><td class="k">Edit</td><td>9:16 layout with facecam on top, word-by-word captions in Hinglish, Hindi or English, a hook headline, zooms, sound effects, colour grade and creator credit.</td></tr>
+      <tr><td class="k">Check</td><td>An AI reviewer scores every reel before it goes out and re-edits weak ones.</td></tr>
+      <tr><td class="k">Post</td><td>Up to 10 reels a day per Instagram account at your time slots, through the official Instagram API. YouTube Shorts too, if you want.</td></tr>
+      <tr><td class="k">Report</td><td>Morning report on Telegram. Control everything from your phone.</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>What you need</h3>
+      <table>
+        <tr><td class="k">Computer</td><td>Windows 10/11 (Mac and Linux work too), 8&nbsp;GB RAM, 30&nbsp;GB free space</td></tr>
+        <tr><td class="k">Accounts</td><td>Google, 1 or 2 Instagram accounts, Facebook, Telegram on your phone</td></tr>
+        <tr><td class="k">Money</td><td>Nothing. Every service used has a free tier.</td></tr>
+        <tr><td class="k">Time</td><td>About 1 hour, one time</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Good to know</h3>
+      <p>New pages start slowly, with 4 reels a day in the first week, then go up. This keeps new accounts safe.</p>
+      <p>For the first days you can approve every reel on Telegram before it posts.</p>
+      <p>Your keys stay on your computer. Nothing is sent to Sky Developers.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>2</span></div>
+</section>
+
+<!-- ============================== 3. TWO WAYS ============================== -->
+<section class="page">
+  <h2>Pick how you want to set it up</h2>
+  <p class="lede">Both ways end in the same place. If you have Antigravity or Claude Code, use the first one. It does the typing for you.</p>
+
+  <div class="paths">
+    <div class="path best">
+      <h3>With an AI assistant</h3>
+      <div class="time">Recommended. You only click and paste.</div>
+      <ol>
+        <li>Download ClipFactory (next page, step 1) into <strong>C:\ClipFactory</strong>.</li>
+        <li>Open Antigravity or Claude Code. Choose <strong>File, Open Folder</strong> and pick C:\ClipFactory.</li>
+        <li>Type <code>/setup</code> in the chat and press Enter.</li>
+        <li>It installs everything by itself, then asks you for one thing at a time: open this link, press this button, paste the key here.</li>
+        <li>When it says ClipFactory is live, you're done.</li>
+      </ol>
+      <p style="margin-top:4mm">If <code>/setup</code> doesn't appear, paste this instead:<br><strong>Read AI_SETUP.md and set up ClipFactory for me, step by step.</strong></p>
+    </div>
+    <div class="path">
+      <h3>By yourself</h3>
+      <div class="time">No AI assistant needed. Double-clicks and a wizard.</div>
+      <ol>
+        <li>Download ClipFactory.</li>
+        <li>Double-click <strong>SETUP.bat</strong>.</li>
+        <li>The <strong>GO</strong> wizard opens every page for you. Connect your accounts.</li>
+        <li>It starts ClipFactory.</li>
+      </ol>
+      <p style="margin-top:4mm">Pages 4 to 7 walk through it.</p>
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:7mm"><p><strong>You can stop at any time.</strong> Close the window or the chat. Next time, type <code>/setup</code> again or double-click <code>GO.bat</code>. It remembers what's done and continues from there.</p></div>
+
+  <h3 style="margin-top:6mm">What the assistant sees while it works</h3>
+  <div class="term"><span class="dim">&gt; agent_setup.py status</span>
+  <span class="ok">[OK]</span> Install (libraries, ffmpeg, config)
+  <span class="ok">[OK]</span> Gemini key
+  <span class="ok">[OK]</span> Telegram bot
+  [  ] Instagram account(s)
+  [  ] Creators/videos allowed to clip
+  [  ] Live (DRY_RUN=false, running)
+<span class="y">NEXT:</span> agent_setup.py instagram ig_main &lt;TOKEN&gt;</div>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>3</span></div>
+</section>
+
+<!-- ============================== 4. DOWNLOAD + INSTALL ============================== -->
+<section class="page">
+  <h2>Download and install</h2>
+  <p class="lede">Two steps. The installer does the technical part.</p>
+
+  <ol class="steps">
+    <li><div>
+      <h3>Download ClipFactory</h3>
+      <p>Open <a href="https://github.com/Ayush1237/clipfactory"><strong>github.com/Ayush1237/clipfactory</strong></a>, click the green <strong>Code</strong> button, then <strong>Download ZIP</strong>.</p>
+      <p>Right-click the ZIP, choose <strong>Extract All</strong>, and extract it to <strong>C:\ClipFactory</strong>.</p>
+      <div class="tip"><p>Don't put it in OneDrive, Desktop or Documents. OneDrive syncing slows it down and can break files.</p></div>
+    </div></li>
+    <li><div>
+      <h3>Double-click SETUP.bat</h3>
+      <p>It checks your computer and installs what's missing: Python, ffmpeg (the video tool) and the libraries. The first time takes 5 to 15 minutes.</p>
+      <p>If Windows shows <strong>Windows protected your PC</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      <div class="term">  ClipFactory SETUP  -  by Sky Developers
+<span class="ok">[1/5]</span> Python OK
+<span class="ok">[2/5]</span> ffmpeg OK
+<span class="ok">[3/5]</span> .venv OK
+<span class="ok">[4/5]</span> Libraries OK
+<span class="ok">[5/5]</span> Settings file ready (.env)
+   SETUP DONE.  Next: connecting your accounts.
+Start the GO wizard now [Y,N]?<span class="y">Y</span></div>
+      <p>Press <strong>Y</strong>. The GO wizard opens.</p>
+    </div></li>
+  </ol>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>4</span></div>
+</section>
+
+<!-- ============================== 5. GO WIZARD ============================== -->
+<section class="page">
+  <h2>Connect your accounts with GO</h2>
+  <p class="lede">The wizard opens each website for you. You click and copy. It saves and tests everything. Press Enter to do all steps in order. Finished steps show [OK].</p>
+
+  <div class="panel">
+    <ol class="steps small">
+      <li><div><h3>Your accounts</h3><p>Three questions: how many Instagram pages (1 or 2), YouTube yes or no, your time zone, for example <code>Asia/Kolkata</code>. One minute.</p></div></li>
+      <li><div><h3>Gemini key</h3><p>The free AI that picks the moments. Click <strong>Create API key</strong>, copy it, paste it. Ignore "Set up billing". Two minutes.</p></div></li>
+      <li><div><h3>YouTube (optional)</h3><p>Create a Google Cloud project, enable two APIs, download a login file and sign in. The wizard tells you every click. Fifteen minutes.</p></div></li>
+      <li><div><h3>Instagram</h3><p>The longest step, explained on the next page. Fifteen minutes.</p></div></li>
+      <li><div><h3>Telegram</h3><p>Make a bot with @BotFather, paste its token, press START in your new bot. Three minutes.</p></div></li>
+      <li><div><h3>Creators</h3><p>Paste the YouTube channels you're allowed to clip. Read the rule on page 7 first.</p></div></li>
+      <li><div><h3>Go live</h3><p>Turns posting on, keeps the laptop awake while plugged in, and starts ClipFactory.</p></div></li>
+      <li><div><h3>Cloud posting (optional)</h3><p>A free cron-job.org key, so reels still go out when the laptop is off.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="two" style="margin-top:5mm">
+    <div class="tip"><p><strong>Google says "This app isn't verified"?</strong> It's your own app. Click Advanced, then Go to ClipFactory, then Continue.</p></div>
+    <div class="tip"><p><strong>Paste doesn't work in the black window?</strong> Right-click inside the window to paste.</p></div>
+  </div>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>5</span></div>
+</section>
+
+<!-- ============================== 6. INSTAGRAM ============================== -->
+<section class="page">
+  <h2>Connecting Instagram, click by click</h2>
+  <p class="lede">This is where most people get stuck. Go slowly. Do each part once per Instagram account.</p>
+
+  <ol class="steps">
+    <li><div><h3>Make the account Professional</h3><p>On your phone: Instagram, Settings, <strong>Account type and tools</strong>, <strong>Switch to professional account</strong>, <strong>Creator</strong>.</p></div></li>
+    <li><div><h3>Create a free Meta app (only once)</h3><p>Go to <strong>developers.facebook.com/apps/creation</strong>, log in with Facebook, <strong>Create app</strong>. Name it ClipFactory. Choose the use case <strong>Manage messaging &amp; content on Instagram</strong>.</p></div></li>
+    <li><div><h3>Add yourself as a tester</h3><p>In the app: <strong>App roles</strong>, <strong>Roles</strong>, <strong>Add people</strong>, <strong>Instagram Tester</strong>, and type your Instagram username.</p></div></li>
+    <li><div><h3>Accept the invite</h3><p>Open <strong>instagram.com/accounts/manage_access</strong>, tab <strong>Tester invites</strong>, <strong>Accept</strong>.</p></div></li>
+    <li><div><h3>Generate the token and paste it</h3><p>In the app: <strong>Instagram</strong>, <strong>API setup with Instagram login</strong>, <strong>Generate access tokens</strong>, <strong>Add account</strong>. Log in, copy the long token, paste it into the wizard. It checks the token straight away.</p></div></li>
+  </ol>
+
+  <div class="two" style="margin-top:2mm">
+    <div class="tip"><p><strong>Second account?</strong> Generate its token in an incognito window, so you log in as the right account.</p></div>
+    <div class="tip"><p><strong>Token rejected?</strong> Usually the token was copied only partly, the account isn't Professional yet, or the tester invite wasn't accepted.</p></div>
+  </div>
+  <p style="margin-top:3mm; color:var(--muted); font-size:9.5pt">Meta changes its website often. If a button has moved, look for the same words nearby.</p>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>6</span></div>
+</section>
+
+<!-- ============================== 7. RUN + TELEGRAM + RULE ============================== -->
+<section class="page">
+  <h2>Running it every day</h2>
+  <p class="lede">After the last step a window called <strong>ClipFactory (keep this window open)</strong> appears. That's ClipFactory at work. Keep the laptop plugged in.</p>
+
+  <div class="two">
+    <div>
+      <h3>By itself, it will</h3>
+      <table>
+        <tr><td class="k">Every 30 min</td><td>find, download, pick, edit and schedule new reels</td></tr>
+        <tr><td class="k">Your slots</td><td>post reels, up to 10 a day per account</td></tr>
+        <tr><td class="k">Every hour</td><td>retry anything that failed and clean the disk</td></tr>
+        <tr><td class="k">08:00</td><td>send you a report on Telegram</td></tr>
+        <tr><td class="k">After a restart</td><td>start again within 10 minutes</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>From your phone (Telegram)</h3>
+      <table>
+        <tr><td class="k"><code>/status</code></td><td>what's queued, posted, failed</td></tr>
+        <tr><td class="k"><code>/approve on</code></td><td>you tap ✅ before each reel posts</td></tr>
+        <tr><td class="k"><code>/approve off</code></td><td>reels post by themselves</td></tr>
+        <tr><td class="k"><code>/pause</code></td><td>stop posting; <code>/resume</code> starts again</td></tr>
+        <tr><td class="k"><code>/run</code> link</td><td>clip this video now</td></tr>
+        <tr><td class="k"><code>/report</code></td><td>today's numbers</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="rule" style="margin-top:8mm">
+    <h3>The one rule: only clip what you're allowed to clip</h3>
+    <p>Reposting someone's video without permission brings copyright strikes. Three strikes and the account is deleted. ClipFactory only auto-clips creators you've marked as one of these:</p>
+    <div class="chips"><span>Clipping campaign</span><span>Creator gave permission</span><span>Your own channel</span><span>Creative Commons</span></div>
+    <p style="margin-top:4mm; margin-bottom:0">Clipping campaigns are creators who pay clippers per view to post their content. That's the safe way to grow and earn.</p>
+  </div>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>7</span></div>
+</section>
+
+<!-- ============================== 8. HELP ============================== -->
+<section class="page">
+  <h2>When something goes wrong</h2>
+  <p class="lede">Start with the doctor. It checks everything and tells you what to do.</p>
+
+  <div class="panel" style="margin-bottom:6mm">
+    <table>
+      <tr><th style="width:62mm">If this happens</th><th>Do this</th></tr>
+      <tr><td class="k">Anything looks wrong</td><td>Double-click <strong>DOCTOR.bat</strong>. Fix each line marked ❌. It explains how.</td></tr>
+      <tr><td class="k">Nothing is posting</td><td>Is the ClipFactory window open? If not, double-click <strong>run_night.bat</strong>. On Telegram, send <code>/status</code>.</td></tr>
+      <tr><td class="k">"ffmpeg not found"</td><td>Close the window and run <strong>SETUP.bat</strong> again. It installs ffmpeg.</td></tr>
+      <tr><td class="k">Instagram token expired</td><td>Open <strong>GO.bat</strong>, choose step 4, paste a new token.</td></tr>
+      <tr><td class="k">YouTube uploads are private</td><td>New Google projects must pass a free audit first. GO pauses YouTube and opens the form. After approval, open GO.bat and press Y.</td></tr>
+      <tr><td class="k">Laptop went to sleep</td><td>Run GO step 7 again. It turns sleep off while plugged in.</td></tr>
+      <tr><td class="k">Still stuck</td><td>Open the folder in Antigravity or Claude Code and say: <strong>Read AGENTS.md, run the doctor and fix my ClipFactory.</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Better clips</h3>
+      <p>Open <code>config\config.yaml</code> in Notepad. Posting times, page tone, caption language and edit style can all be changed. <strong>TUNING.md</strong> explains each one.</p>
+    </div>
+    <div>
+      <h3>Updates</h3>
+      <p>Downloaded with Git: double-click <strong>UPDATE.bat</strong>. Downloaded the ZIP: get the new ZIP and copy your <code>.env</code>, <code>secrets</code>, <code>config\config.yaml</code> and <code>data</code> into the new folder.</p>
+    </div>
+  </div>
+
+  <div class="rule" style="margin-top:6mm; border-left-color:#000">
+    <h3 style="color:#000">Never share these</h3>
+    <p style="margin-bottom:0">The <code>.env</code> file and the <code>secrets</code> folder hold your keys and tokens. Don't send them to anyone, upload them, or show them in a screenshot. Not even to us.</p>
+  </div>
+
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Instagram <b>@mashiya.1237</b></span><span>8</span></div>
+</section>
+
+<!-- ============================== 9. BACK: SKY DEVELOPERS ============================== -->
+<section class="page back">
+  <div class="maker" style="color:#000">Sky Developers</div>
+  <h2>We built ClipFactory. We can build yours too.</h2>
+  <p>ClipFactory is free because we like making useful things. If you want a website, an automation or a tool made for your business or your page, talk to us.</p>
+  <ul class="offer">
+    <li>Websites for clinics, shops, creators and small businesses</li>
+    <li>Automation tools that save you hours every week</li>
+    <li>Help setting up ClipFactory for your pages</li>
+  </ul>
+  <div class="dm">
+    <div><small>DM us on Instagram</small><div class="big">@mashiya.1237</div></div>
+    <div class="row2"><small>Free download and updates</small><div class="maker" style="font-size:13pt">github.com/Ayush1237/clipfactory</div></div>
+  </div>
+  <p style="margin-top:6mm; margin-bottom:8mm; font-size:10.5pt">Made a reel with ClipFactory? Tag @mashiya.1237. We would love to see it.</p>
+  <div class="foot"><span><b>ClipFactory</b> by Sky Developers</span><span>Free and open source, MIT License</span><span>9</span></div>
+</section>
+
+</body>
+</html>

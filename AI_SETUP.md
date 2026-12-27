@@ -113,4 +113,4 @@ One specific video: `A video <url> --rights permission --proof "DM yes 2026-12-0
 For later fixes or changes, follow `AGENTS.md`.
 
 ---
-ClipFactory · Made with ❤️ by **Sky Developers** · free & open source (MIT) · https://github.com/Ayush1237/clipfactory
+ClipFactory · Made with ❤️ by **Sky Developers** · Instagram [@mashiya.1237](https://instagram.com/mashiya.1237) · free & open source (MIT) · https://github.com/Ayush1237/clipfactory

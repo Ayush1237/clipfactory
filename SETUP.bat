@@ -14,6 +14,7 @@ set "PATH=%LOCALAPPDATA%\Microsoft\WinGet\Links;%LOCALAPPDATA%\Programs\Python\P
 echo.
 echo  ==============================================================
 echo    ClipFactory SETUP  -  by Sky Developers
+echo    Instagram: @mashiya.1237
 echo    One time, about 10-15 minutes.
 echo    Keep this window open. Internet needed.
 echo  ==============================================================
