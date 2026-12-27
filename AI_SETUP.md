@@ -4,7 +4,7 @@ You can hand the whole setup to an AI coding assistant such as **Claude Code** o
 
 ## For you (the human)
 
-1. Download ClipFactory to `C:\ClipFactory` (see Step 1 of [SETUP_GUIDE.md](SETUP_GUIDE.md)).
+1. Download ClipFactory to `C:\ClipFactory`: `git clone https://github.com/Ayush1237/clipfactory.git C:\ClipFactory` (or Download ZIP, see [SETUP_GUIDE.md](SETUP_GUIDE.md)).
 2. Open Claude Code or Antigravity **in that folder**.
 3. Paste this message:
 

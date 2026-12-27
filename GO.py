@@ -687,7 +687,7 @@ def main():
         except KeyboardInterrupt:
             line("\n  (step cancelled)")
         except Exception as e:
-            line(f"\n  [!] Error: {e}\n  Run DOCTOR.bat, or send a screenshot of this to your AI assistant / seller.")
+            line(f"\n  [!] Error: {e}\n  Run DOCTOR.bat, or open an issue on GitHub (github.com/Ayush1237/clipfactory/issues) with a screenshot.")
 
 
 if __name__ == "__main__":

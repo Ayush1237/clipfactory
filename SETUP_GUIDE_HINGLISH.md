@@ -1,6 +1,7 @@
 # ClipFactory Setup (Hinglish, short version)
 
 ClipFactory lambi videos aur live streams se khud reels banata hai aur Instagram (aur YouTube Shorts) pe roz post karta hai.
+Yeh bilkul **free** hai (open source).
 Pura detail English mein: [SETUP_GUIDE.md](SETUP_GUIDE.md). AI se setup karwana hai: [AI_SETUP.md](AI_SETUP.md).
 
 ## Kya chahiye
@@ -9,7 +10,7 @@ Pura detail English mein: [SETUP_GUIDE.md](SETUP_GUIDE.md). AI se setup karwana 
 - Credit card **nahi** chahiye. Sab free hai.
 
 ## Step 1: Download
-GitHub page → green **Code** button → **Download ZIP** → Extract karke `C:\ClipFactory` mein rakho.
+https://github.com/Ayush1237/clipfactory kholo → green **Code** button → **Download ZIP** → Extract karke `C:\ClipFactory` mein rakho.
 (OneDrive / Desktop mein mat rakho.)
 
 ## Step 2: Install (bas double-click)
@@ -49,6 +50,7 @@ Sirf yeh clip karo: **clipping campaign** (creator paise deta hai clip karne ke)
 ## Problem aaye to
 1. `DOCTOR.bat` double-click: khud check karke batata hai kya galat hai.
 2. Telegram pe `/health` bhejo.
-3. Claude Code / Antigravity folder mein kholo aur bolo: *"Read AGENTS.md, run the doctor and fix my ClipFactory."*
+3. GitHub pe issue daalo: https://github.com/Ayush1237/clipfactory/issues (apni keys kabhi mat daalna)
+4. Claude Code / Antigravity folder mein kholo aur bolo: *"Read AGENTS.md, run the doctor and fix my ClipFactory."*
 
 **`.env` file aur `secrets` folder kabhi kisi ko mat bhejna.** Inme tumhare passwords/tokens hain.

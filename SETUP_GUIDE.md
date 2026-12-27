@@ -2,7 +2,7 @@
 
 ClipFactory turns long videos and live streams into short reels and posts them to Instagram (and YouTube Shorts) by itself, every day.
 
-This guide is for people who have never coded. Follow the steps in order. It takes about **1 hour** the first time, and most of that is clicking "Next" on websites.
+ClipFactory is **free and open source** (MIT License). This guide is for people who have never coded. Follow the steps in order. It takes about **1 hour** the first time, and most of that is clicking "Next" on websites.
 
 > **Short on time?** Let an AI assistant do it. See [AI_SETUP.md](AI_SETUP.md).
 
@@ -25,11 +25,11 @@ You do **not** need a credit card for any of these.
 
 ## Step 1: Download ClipFactory
 
-**Option A (easiest):** open the GitHub page you were given → green **Code** button → **Download ZIP**. Right-click the ZIP → **Extract All** → choose `C:\ClipFactory`.
+**Option A (easiest):** open https://github.com/Ayush1237/clipfactory → green **Code** button → **Download ZIP**. Right-click the ZIP → **Extract All** → choose `C:\ClipFactory`.
 
 **Option B (gives you 1-click updates):** install Git (`winget install -e --id Git.Git` in a terminal), then:
 ```
-git clone <the GitHub link you were given> C:\ClipFactory
+git clone https://github.com/Ayush1237/clipfactory.git C:\ClipFactory
 ```
 
 > Do not put it inside OneDrive, Desktop or Documents. OneDrive syncing slows it down and can break files. `C:\ClipFactory` is best.
@@ -134,7 +134,7 @@ To test the editing on any video without posting:
 
 1. Double-click **`DOCTOR.bat`**. It checks keys, accounts, ffmpeg and disk, fixes what it safely can, and tells you what to do about the rest.
 2. Telegram: send `/health` or `/errors`.
-3. Still stuck: open Claude Code or Antigravity in the folder and say: *"Read AGENTS.md, run the doctor and fix my ClipFactory."*
+3. Still stuck: open an issue at https://github.com/Ayush1237/clipfactory/issues (never paste your keys there), or open Claude Code or Antigravity in the folder and say: *"Read AGENTS.md, run the doctor and fix my ClipFactory."*
 
 ## Updating
 

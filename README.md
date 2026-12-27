@@ -1,6 +1,6 @@
 # ClipFactory
 
-**Long videos and live streams → finished reels → posted to Instagram and YouTube Shorts, automatically, every day.**
+**Free & open source.** Long videos and live streams → finished reels → posted to Instagram and YouTube Shorts, automatically, every day.
 
 ClipFactory runs on your own laptop or PC. An AI watches each video, picks the best moments, edits them into 9:16 reels with animated captions, a hook, zooms, sound effects and creator credit, and posts them at your time slots through the official Instagram and YouTube APIs. You control everything from Telegram on your phone.
 
@@ -47,4 +47,7 @@ Python 3.11+, ffmpeg. `pip install -r requirements.txt && pip install -e .` · C
 Read [AGENTS.md](AGENTS.md) before changing code, and [ARCHITECTURE.md](ARCHITECTURE.md) for the big picture.
 
 ---
-Licensed software. See [LICENSE](LICENSE). Made by Sky Developers.
+**Free and open source** under the [MIT License](LICENSE): use it, change it, share it. Made by Sky Developers.
+Found a bug or have an idea? Open an [issue](https://github.com/Ayush1237/clipfactory/issues). Pull requests welcome.
+
+**Your responsibility:** only clip videos you have the rights to, and follow Instagram, YouTube and Meta rules ([docs/COMPLIANCE.md](docs/COMPLIANCE.md)).

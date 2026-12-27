@@ -1,24 +1,21 @@
-ClipFactory - Commercial License
-Copyright (c) 2026 Sky Developers. All rights reserved.
+MIT License
 
-This software is sold, not given away. Buying a license gives the buyer ("you") a personal,
-non-transferable right to:
-  - install and run ClipFactory on computers you own or control, for your own social media accounts
-    (or your clients' accounts, if you bought an agency license);
-  - change the code and configuration for your own use.
+Copyright (c) 2026 Sky Developers
 
-You may NOT:
-  - share, resell, sublicense, publish or upload the code (or a modified copy) anywhere, including
-    public GitHub repositories, file-sharing sites, Telegram groups or Discord servers;
-  - give access to the private repository to anyone else;
-  - sell ClipFactory, or a product based on it, as your own.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Breaking these terms ends your license and access to updates, without a refund.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-You are responsible for how you use ClipFactory: only clip and post videos you have the rights to
-(your own, with the creator's permission, official clipping campaigns, or Creative Commons), and follow
-the terms of Instagram, YouTube, Google and Meta. See docs/COMPLIANCE.md.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THE AUTHORS ARE NOT
-LIABLE FOR ANY CLAIM, DAMAGES, ACCOUNT BANS, COPYRIGHT STRIKES OR OTHER LIABILITY ARISING FROM THE USE OF
-THE SOFTWARE. Platform APIs change; features that depend on them may stop working.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

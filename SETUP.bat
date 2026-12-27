@@ -46,7 +46,7 @@ rem ---------- 3. private Python environment ----------
 if not exist ".venv\Scripts\python.exe" (
   echo [3/5] Creating the .venv folder...
   %PY% -m venv .venv
-  if errorlevel 1 (echo  [!] Could not create .venv. Send a screenshot to the seller. & pause & exit /b 1)
+  if errorlevel 1 (echo  [!] Could not create .venv. Open an issue on github.com/Ayush1237/clipfactory with a screenshot. & pause & exit /b 1)
 )
 echo [3/5] .venv OK
 
