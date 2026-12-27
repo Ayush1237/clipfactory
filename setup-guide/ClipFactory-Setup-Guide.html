@@ -59,8 +59,8 @@
 
   /* ---------------- cover ---------------- */
   .cover { background: var(--ink); color: #D6D9DE; padding: 0; }
-  .cover-grid { display: grid; grid-template-columns: 1fr 86mm; gap: 10mm; padding: 20mm 18mm 0; }
-  .cover h1 { color: #fff; font-size: 58pt; font-weight: 900; line-height: .92; letter-spacing: -0.025em; margin: 6mm 0 8mm; }
+  .cover-grid { display: grid; grid-template-columns: minmax(0, 1fr) 80mm; gap: 8mm; padding: 20mm 18mm 0; }
+  .cover h1 { color: #fff; font-size: 52pt; font-weight: 900; line-height: .92; letter-spacing: -0.025em; margin: 6mm 0 8mm; }
   .cover .sub { font-size: 14pt; line-height: 1.4; color: #fff; max-width: 92mm; margin-bottom: 10mm; }
   .cover .facts { list-style: none; padding: 0; margin: 0; font-size: 10.5pt; }
   .cover .facts li { padding: 2.4mm 0; border-top: 1px solid #2B2F35; max-width: 92mm; }
@@ -68,24 +68,26 @@
   .maker { font-size: 10pt; color: #fff; font-stretch: 125%; font-weight: 700; }
 
   /* the reel: a 9:16 frame laid out the way ClipFactory's reaction_pro style renders */
-  .reel { width: 86mm; height: 153mm; border-radius: 7mm; background: #000; border: 2.2mm solid #23272D;
+  .reel { width: 80mm; height: 142mm; border-radius: 7mm; background: #000; border: 2.2mm solid #23272D;
           position: relative; overflow: hidden; align-self: start; margin-top: 4mm; }
-  .reel .headline { position: absolute; top: 0; left: 0; right: 0; height: 26mm; padding: 7mm 4mm 0;
+  .reel .headline { position: absolute; top: 0; left: 0; right: 0; height: 24mm; padding: 7mm 4mm 0;
           color: #fff; font-stretch: 125%; font-weight: 850; font-size: 12pt; line-height: 1.1; text-align: center; }
-  .reel .cam { position: absolute; top: 26mm; left: 0; right: 0; height: 44mm;
-          background: radial-gradient(circle at 50% 62%, #8A7766 0 10.5mm, transparent 10.7mm),
-                      radial-gradient(ellipse at 50% 118%, #4B5563 0 20mm, transparent 20.3mm),
-                      linear-gradient(#2A3240, #1C222C); }
-  .reel .game { position: absolute; top: 70mm; left: 0; right: 0; height: 58mm;
+  .reel .cam { position: absolute; top: 24mm; left: 0; right: 0; height: 40mm;
+          background: #232A35; overflow: hidden; }
+  .reel .cam::before { content: ""; position: absolute; left: 50%; top: 14mm; width: 19mm; height: 19mm;
+          margin-left: -9.5mm; border-radius: 50%; background: #8A7766; }
+  .reel .cam::after { content: ""; position: absolute; left: 50%; top: 29mm; width: 36mm; height: 26mm;
+          margin-left: -18mm; border-radius: 50% 50% 0 0; background: #4B5563; }
+  .reel .game { position: absolute; top: 64mm; left: 0; right: 0; height: 52mm;
           background: linear-gradient(170deg, #3E6B8C 0 38%, #C9925A 38% 41%, #5D7A3E 41% 100%); }
-  .reel .game::after { content: ""; position: absolute; left: 36mm; bottom: 14mm; width: 10mm; height: 6mm;
+  .reel .game::after { content: ""; position: absolute; left: 33mm; bottom: 12mm; width: 10mm; height: 6mm;
           background: #C8323A; border-radius: 1.5mm; }
-  .reel .seam { position: absolute; top: 70mm; left: 0; right: 0; height: .6mm; background: #fff; opacity: .8; }
-  .reel .caption { position: absolute; top: 64mm; left: 0; right: 0; text-align: center; z-index: 2;
+  .reel .seam { position: absolute; top: 64mm; left: 0; right: 0; height: .6mm; background: #fff; opacity: .8; }
+  .reel .caption { position: absolute; top: 58.5mm; left: 0; right: 0; text-align: center; z-index: 2;
           font-stretch: 125%; font-weight: 900; font-size: 16pt; color: #fff; line-height: 1.15;
           text-shadow: 0 0 1.2mm #000, 0 0 2.5mm #000; }
   .reel .caption mark { background: var(--caption); color: #000; text-shadow: none; padding: 0 1.4mm; border-radius: 1mm; }
-  .reel .credit { position: absolute; bottom: 9mm; left: 4mm; font-size: 6.5pt; color: #fff; opacity: .85; }
+  .reel .credit { position: absolute; bottom: 9mm; left: 4mm; font-size: 8.5pt; color: #fff; opacity: .85; }
   .reel .progress { position: absolute; bottom: 4.5mm; left: 4mm; right: 4mm; height: 1mm; background: #333; border-radius: 1mm; }
   .reel .progress::before { content: ""; position: absolute; inset: 0 58% 0 0; background: var(--caption); border-radius: 1mm; }
 
