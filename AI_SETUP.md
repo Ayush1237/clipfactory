@@ -1,106 +1,114 @@
 # Set up ClipFactory with an AI assistant
 *ClipFactory by Sky Developers*
 
-You can hand the whole setup to an AI coding assistant such as **Claude Code** or **Antigravity**. It installs everything and walks you through the logins. You only click "Allow" on websites and paste what it asks for.
+An AI assistant like **Antigravity** or **Claude Code** can do the whole setup for you. It installs everything, and for each account it tells you exactly which page to open and what to copy. You never type commands.
 
 ## For you (the human)
 
-1. Download ClipFactory to `C:\ClipFactory`: `git clone https://github.com/Ayush1237/clipfactory.git C:\ClipFactory` (or Download ZIP, see [SETUP_GUIDE.md](SETUP_GUIDE.md)).
-2. Open Claude Code or Antigravity **in that folder**.
-3. Paste this message:
+1. Download ClipFactory: https://github.com/Ayush1237/clipfactory → green **Code** button → **Download ZIP** → extract it to `C:\ClipFactory`.
+   (Or ask the assistant: *"clone https://github.com/Ayush1237/clipfactory into C:\ClipFactory"*.)
+2. Open the `C:\ClipFactory` folder in **Antigravity** (File → Open Folder) or **Claude Code**.
+3. Type **`/setup`** in the chat.
+   If `/setup` doesn't show up, paste this instead:
+   ```
+   Read AI_SETUP.md and set up ClipFactory for me, step by step.
+   ```
+4. Do what it asks: open a link, click a button, paste a key back into the chat. That's all.
 
-```
-Read AI_SETUP.md in this folder and follow the "For the AI assistant" section to set up ClipFactory for me.
-Install everything, then guide me through connecting my accounts one step at a time.
-```
+It takes about an hour, mostly waiting on Google and Meta pages. You can stop at any point and type `/setup` again later. It continues where you left off.
 
-4. Answer its questions. When it asks for a key or token, paste it in the chat or straight into the window it names.
-
-> Your keys end up in `.env` and `secrets\` on your own computer. Never post them anywhere else.
+> Your keys are saved only on your computer (`.env` and `secrets\`). Never post them anywhere else.
 
 ---
 
 ## For the AI assistant
 
-You are setting up ClipFactory for a non-technical user. The software is finished and tested: **do not rewrite or refactor code.** Your job is to install it, fill in the configuration, connect the accounts and start it. Keep messages short and give the user one action at a time, with the exact link to open.
+You are setting up ClipFactory for a **non-technical user**. The software is finished and tested: **do not change or refactor code.** Install it, connect the accounts and start it, using the commands below.
 
-### Ground rules
-- Keep the "Sky Developers" credits (LICENSE copyright line, README, guides, wizard banners). Do not remove or rename them.
-- Never print, echo or repeat secrets (API keys, tokens, `.env` contents, files in `secrets/`). Write them to files; confirm with "[saved]".
-- Never commit or upload `.env`, `secrets/`, `config/config.yaml` or `data/`.
-- Posting uses only official APIs. Never add browser automation for Instagram or YouTube.
-- Keep `safety.require_rights_basis: true`. Only add creators the user may clip: own, permission, clipping campaign, or CC-BY (see `docs/COMPLIANCE.md`). If the user asks to clip creators without rights, explain the strike risk and do not add them.
-- Leave `DRY_RUN=true` until every account is connected and the user agrees to go live.
+### Rules (read first)
+1. **Only use the non-interactive commands in this file.** Never run `GO.bat`, `GO.py` (without `--status`) or plain `SETUP.bat`: they wait for keyboard input and you will hang. Always `SETUP.bat /auto` and `agent_setup.py`.
+2. **Talk to the user in their language** (Hindi/Hinglish users are common). One action at a time, with the exact link. Short messages. Never show code to the user unless asked.
+3. After every step run `agent_setup.py status`. It prints a checklist and a `NEXT:` line. Follow `NEXT:`, `ASK THE USER:` and `[!]` lines exactly.
+4. **Secrets:** when the user pastes a key or token, pass it straight to the command. Never repeat it in chat, never write it anywhere except through these commands, never commit it.
+5. **Rights:** only add creators the user may clip: their own channel, written permission, an official clipping campaign, or CC-BY videos. If they want to clip others without permission, explain that it leads to copyright strikes (3 = account deleted) and don't add them.
+6. **Going live** (`go-live`) only after the user says yes.
+7. Keep the "Sky Developers" credits (LICENSE, README, guides, banners). Don't remove or rename them.
+8. If a command prints `[!]` twice for the same step, run `agent_setup.py doctor`, read its advice, and explain the problem to the user in simple words.
 
-### 1. Install
-- **Windows:** run `SETUP.bat`. If it installs Python or ffmpeg, it stops and asks for a restart of the window; open a new terminal and run it again. You can also do it by hand:
-  ```
-  py -3.12 -m venv .venv
-  .venv\Scripts\python -m pip install -r requirements.txt -c constraints.txt
-  .venv\Scripts\python -m pip install -e .
-  copy config\config.example.yaml config\config.yaml
-  copy .env.example .env
-  ```
-  ffmpeg missing: `winget install -e --id Gyan.FFmpeg`, then open a new terminal.
-- **Mac/Linux:** `bash setup.sh` (needs Python 3.11–3.13 and ffmpeg from brew/apt).
-- Check: `.venv\Scripts\python GO.py --status` prints a checklist. `[OK]` = done.
-- Optional self-test (3 min): `.venv\Scripts\python scripts\make_fixture.py` then `.venv\Scripts\python -m pytest -q`.
+`A` below means: `.venv\Scripts\python agent_setup.py` (Windows) or `.venv/bin/python agent_setup.py` (Mac/Linux).
+Run commands from the ClipFactory folder. In PowerShell, run batch files with `cmd /c`.
 
-Below, `PY` means `.venv\Scripts\python` on Windows and `.venv/bin/python` on Mac/Linux.
+### Step 0: Get the code (only if the folder is empty)
+`git clone https://github.com/Ayush1237/clipfactory.git .`. If git is missing: `winget install -e --id Git.Git --silent --accept-source-agreements --accept-package-agreements`, or ask the user to download the ZIP.
 
-### 2. Accounts in config
-Ask the user: how many Instagram pages (1 or 2)? YouTube Shorts too (yes/no)? Time zone? Niche (what kind of clips)?
-Edit `config/config.yaml`:
-- `timezone:` → their IANA zone (e.g. `Asia/Kolkata`).
-- `accounts:` → delete the `ig_second` block if they have 1 page; delete the `yt_main` block if no YouTube.
-- Per account: `persona`, `cta`, `caption_lang` (hinglish | hindi | english | source | none) and `slots` (posting times in their time zone).
-- Niche: copy `config/profiles/gta6.yaml` or `funny_clips.yaml` to a new profile file, change `name`, `description`, `keywords`, `moment_hints`, `hashtags`, then put the profile name in `active_profiles` and each account's `profiles`.
+### Step 1: Install (5–15 min, no user action)
+- Windows: `cmd /c .\SETUP.bat /auto`. It installs Python 3.12 and ffmpeg with winget if needed, creates `.venv`, installs the libraries, and never waits for input. If it ends with `[!]`, follow that line and run it again.
+- Mac/Linux: `bash setup.sh --auto` (needs Python 3.11–3.13 and ffmpeg: `brew install python@3.12 ffmpeg` / `sudo apt install python3.12-venv ffmpeg`).
+- Then: `A install-check` and `A status`.
+- This takes a while. Use a long timeout (15 min) or run it in the background and wait for it to finish.
 
-### 3. Gemini key (required)
-User opens https://aistudio.google.com/apikey → **Create API key** → pastes it. Write `GEMINI_API_KEY=<key>` in `.env`.
+### Step 2: Accounts and niche (ask the user 4 questions)
+1. How many Instagram pages will it post to: 1 or 2?
+2. YouTube Shorts too? (needs an extra ~15 min Google Cloud setup; "no" is fine, they can add it later)
+3. Which city or country are you in? (convert to a time zone name, e.g. India → `Asia/Kolkata`)
+4. What kind of clips: niche, language, example creators?
 
-### 4. Telegram (strongly recommended)
-1. User opens https://t.me/BotFather → `/newbot` → any name → username ending in `bot` → pastes the token. Save it as `TELEGRAM_BOT_TOKEN`.
-2. User opens their new bot and presses **START**.
-3. Get the chat id: `PY -c "import requests,os;from dotenv import load_dotenv;load_dotenv();t=os.environ['TELEGRAM_BOT_TOKEN'];print([u['message']['chat']['id'] for u in requests.get(f'https://api.telegram.org/bot{t}/getUpdates').json()['result'] if 'message' in u][-1:])"` and save it as `TELEGRAM_OWNER_CHAT_ID`.
-Or simply run `PY GO.py --step 5` in a terminal the user can see. It does all of this.
-
-### 5. Instagram (required)
-The steps need the user's phone and browser. Easiest: run `PY GO.py --step 4` in a visible terminal. It opens each page and verifies the token. Manual route:
-1. Each IG account: Settings → Account type and tools → **Switch to professional account → Creator**.
-2. https://developers.facebook.com/apps/creation/ → app name `ClipFactory` → use case **"Manage messaging & content on Instagram"**.
-3. In the app: Instagram → **API setup with Instagram login** → add permissions `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights`, `instagram_business_manage_comments`.
-4. App roles → Roles → Add people → **Instagram Tester** → their username(s). Accept at https://www.instagram.com/accounts/manage_access/ (tab "Tester invites").
-5. **Generate access tokens** → Add account → log in → copy the token.
-6. Save it: `PY scripts/ig_token.py ig_main <TOKEN>` (and `ig_second` for the 2nd page; with `--app-secret <app secret>` it is upgraded to a 60-day token, which ClipFactory refreshes automatically).
-
-Alternative for Business Manager users: `IG_CONNECT.bat` (Meta system-user token that never expires).
-
-### 6. YouTube (optional)
-Run `PY GO.py --step 3` in a visible terminal. It walks through: Google Cloud project → enable *YouTube Data API v3* and *YouTube Analytics API* → API key (`YT_API_KEY`) → OAuth consent screen (External, then **Publish app**) → Desktop OAuth client JSON to `secrets/google_client.json` → browser login (`PY scripts/yt_oauth.py yt_main`).
-New Google projects upload as private until the free audit passes. The wizard pauses YouTube and opens the audit form. Tell the user to run `GO.bat` → **Y** after approval.
-
-### 7. Creators the user may clip
-Run `PY GO.py --step 6` (it resolves channel links), or edit `config/profiles/<profile>.yaml → allowed_channels`:
-```yaml
-allowed_channels:
-  - channel_id: UCxxxxxxxxxxxxxxxxxxxxxx
-    name: "Creator Name"
-    rights_basis: clipping_campaign     # own | permission | clipping_campaign | cc_by
-    proof: "campaign link or 'DM yes on 2026-12-01'"
-    live: true
+Then:
 ```
-Single video: `PY -m clipfactory.cli add-url <url> --profile <profile> --rights permission --note "<proof>"`.
+A accounts --instagram 1 --youtube no --timezone Asia/Kolkata
+A profile podcast_clips --description "Funny and insightful podcast moments" --keywords "podcast,interview,funny,story" --hashtags "#podcastclips,#podcast,#hindipodcast" --language hinglish
+```
+(`--base gta6` starts from the gaming example instead of the comedy one.) Optional fine-tuning in `config/config.yaml`: `persona`, `cta` and posting `slots` per account. Edit only those values.
 
-### 8. Test, then go live
-1. `PY -m clipfactory.cli doctor`. Fix every `fail` line (the output says how).
-2. Test edit: `PY -m clipfactory.cli try-render <video.mp4> --start 60 --end 90` → user checks `data/previews/`.
-3. With the user's OK: `PY GO.py --step 7`. It sets `DRY_RUN=false`, stops the PC from sleeping and opens the **"ClipFactory (keep this window open)"** window (`run_night.bat`).
-4. Recommend `/approve on` in Telegram for the first days, so the user approves each reel.
-5. Optional: `PY GO.py --step 8` (cron-job.org, posts while the laptop is off).
+### Step 3: Gemini key (2 min)
+ASK THE USER: open https://aistudio.google.com/apikey → sign in → **Create API key** → copy → paste it here. (Ignore "Set up billing". The free tier is enough.)
+`A gemini <KEY>`
 
-### 9. Hand-over message to the user
-Tell them: keep the laptop plugged in; `run_night.bat` restarts it; Telegram `/status`, `/pause`, `/resume`, `/report`; `DOCTOR.bat` when something looks wrong; `TUNING.md` to improve clips.
+### Step 4: Telegram bot (3 min)
+1. ASK THE USER: open https://t.me/BotFather in Telegram → send `/newbot` → any name → a username ending in `bot` → copy the token it gives → paste it here.
+2. `A telegram-token <TOKEN>`. It prints the bot link.
+3. ASK THE USER: open that link, press **START**, send "hi". Then run `A telegram-chat` (waits up to 3 min).
+
+### Step 5: Instagram (15 min). Guide slowly, one item at a time.
+For each page in config (`ig_main`, and `ig_second` if they have 2):
+1. On the phone: Instagram → Settings → **Account type and tools** → **Switch to professional account** → **Creator**. (Skip if already Professional.)
+2. Once: https://developers.facebook.com/apps/creation/ → log in with Facebook → **Create app** → name `ClipFactory` → use case **"Manage messaging & content on Instagram"** → Create. (Developer account sign-up first, if Meta asks: phone/email verification.)
+3. In the app: left menu **Instagram** → **API setup with Instagram login**. If asked, add permissions `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights`, `instagram_business_manage_comments`.
+4. **App roles → Roles → Add people → Instagram Tester** → enter the Instagram username(s).
+5. Accept the invite: https://www.instagram.com/accounts/manage_access/ → tab **Tester invites** → Accept (log in as each account).
+6. Back in **API setup with Instagram login** → **Generate access tokens** → **Add account** → log in with the page → copy the token → paste it here. For the 2nd page, open the Meta page in an **incognito window** so the right account logs in.
+7. `A instagram ig_main <TOKEN>` (then `A instagram ig_second <TOKEN>`).
+If it fails, the command prints the reason. The usual fixes: copy the full token, make the account Professional, accept the tester invite.
+Meta's pages change often. If a button has moved, ask the user what they see (a screenshot helps) and guide from that.
+
+### Step 6: YouTube (only if they said yes, ~15 min)
+1. ASK THE USER (one link at a time):
+   - https://console.cloud.google.com/projectcreate → name `clipfactory` → Create, then select it in the top bar.
+   - Enable both: https://console.cloud.google.com/apis/library/youtube.googleapis.com and https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com (click **Enable** on each).
+   - https://console.cloud.google.com/apis/credentials → **Create credentials → API key** → copy → paste here. Then run `A youtube-key <KEY>`.
+   - https://console.cloud.google.com/auth/overview → **Get started** → app name `ClipFactory`, their email → Audience **External** → Create. Then **Audience → Publish app → Confirm** (it must say "In production", or logins expire every 7 days).
+   - https://console.cloud.google.com/auth/clients → **Create client** → type **Desktop app** → Create → **Download JSON**.
+2. `A youtube-client auto` (finds the JSON in Downloads).
+3. `A youtube-login yt_main`. A browser opens, and the user picks the channel's Google account. "Google hasn't verified this app" → **Advanced → Go to ClipFactory → Continue**. The command waits up to 5 min. Use a long timeout.
+4. YouTube stays paused until Google approves the free API audit (the command explains it). After approval: `A youtube-pause off`.
+
+### Step 7: Creators they're allowed to clip
+For each creator: `A creator https://www.youtube.com/@name --rights clipping_campaign --proof "campaign link"`
+(`--rights` = `clipping_campaign` | `permission` | `own` | `cc_by`; `--no-live` to skip their live streams.)
+One specific video: `A video <url> --rights permission --proof "DM yes 2026-12-01"`.
+
+### Step 8: Test, then go live
+1. `A doctor`. Fix every ❌ line it shows (it says how).
+2. Optional preview of the editing (no posting): `.venv\Scripts\python -m clipfactory.cli try-render "<video.mp4>" --start 60 --end 90` → the user opens `data\previews\`.
+3. Ask: "Shall I switch posting on? For the first days you approve each reel in Telegram with ✅." After yes: `A go-live` (posting on, approval on, PC never sleeps when plugged in, auto-start after reboot, starts the **"ClipFactory (keep this window open)"** window).
+   Approval off from the start: `A go-live --approve off`.
+4. Optional: posting while the laptop is off. ASK THE USER: free account at https://console.cron-job.org/signup → Settings → API → Create API key → paste here. Then `A cron <KEY>`.
+
+### Step 9: Hand-over message (in the user's language)
+- Keep the laptop plugged in and the "ClipFactory" window open. It restarts by itself after a reboot.
+- Telegram: `/status` (what's happening), `/pause` and `/resume`, `/approve off` (post without asking), `/report`.
+- Something wrong → double-click `DOCTOR.bat`, or open this folder in the assistant and say "fix my ClipFactory".
+- Better clips → `TUNING.md`. Updates → `UPDATE.bat`.
 
 For later fixes or changes, follow `AGENTS.md`.
 

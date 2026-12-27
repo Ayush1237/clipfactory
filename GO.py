@@ -23,6 +23,9 @@ except Exception:
     pass
 
 HERE = Path(__file__).resolve().parent
+_WINGET_LINKS = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Links"
+if _WINGET_LINKS.is_dir() and str(_WINGET_LINKS) not in os.environ.get("PATH", ""):  # ffmpeg just installed by winget
+    os.environ["PATH"] = str(_WINGET_LINKS) + os.pathsep + os.environ.get("PATH", "")
 
 
 def find_repo() -> Path:

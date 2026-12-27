@@ -12,11 +12,12 @@ ClipFactory runs on your own laptop or PC. An AI watches each video, picks the b
 |---|---|
 | Set it up yourself (no coding needed, ~1 hour) | **[SETUP_GUIDE.md](SETUP_GUIDE.md)** |
 | Hinglish mein setup guide | **[SETUP_GUIDE_HINGLISH.md](SETUP_GUIDE_HINGLISH.md)** |
-| Let Claude Code / Antigravity set it up for you | **[AI_SETUP.md](AI_SETUP.md)** |
+| Let Antigravity / Claude Code set it up for you: open the folder, type **`/setup`** | **[AI_SETUP.md](AI_SETUP.md)** |
 | Make the clips better | [TUNING.md](TUNING.md) |
 | Stay safe from copyright strikes | [docs/COMPLIANCE.md](docs/COMPLIANCE.md) |
 
-**Quick version (Windows):** download → double-click `SETUP.bat` → it opens the `GO` wizard → connect your accounts → done.
+**Quickest:** download → open the folder in Antigravity or Claude Code → type `/setup`.
+**By hand (Windows):** download → double-click `SETUP.bat` → it opens the `GO` wizard → connect your accounts → done.
 Mac/Linux: `bash setup.sh`.
 
 ## What it does
@@ -37,6 +38,7 @@ Mac/Linux: `bash setup.sh`.
 |---|---|
 | `SETUP.bat` / `setup.sh` | one-time install |
 | `GO.bat` | account connection wizard (run again any time) |
+| `agent_setup.py` | the same setup as single commands, for AI assistants (`status` shows what's left) |
 | `run_night.bat` | starts ClipFactory (keep its window open) |
 | `DOCTOR.bat` | checks everything and tells you how to fix problems |
 | `UPDATE.bat` | gets the newest version (Git installs) |

@@ -3,7 +3,9 @@
 
 ClipFactory lambi videos aur live streams se khud reels banata hai aur Instagram (aur YouTube Shorts) pe roz post karta hai.
 Yeh bilkul **free** hai (open source).
-Pura detail English mein: [SETUP_GUIDE.md](SETUP_GUIDE.md). AI se setup karwana hai: [AI_SETUP.md](AI_SETUP.md).
+Pura detail English mein: [SETUP_GUIDE.md](SETUP_GUIDE.md).
+
+> **Sabse aasaan tarika:** folder download karo (Step 1), use **Antigravity** ya **Claude Code** mein kholo aur chat mein **`/setup`** likho. Woh sab install karega aur har step pe batayega kya click karna hai. Tumhe koi command nahi likhni.
 
 ## Kya chahiye
 - Windows laptop/PC (8 GB RAM, 30 GB free space). Mac/Linux bhi chalega.

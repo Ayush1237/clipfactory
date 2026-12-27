@@ -5,7 +5,7 @@ ClipFactory turns long videos and live streams into short reels and posts them t
 
 ClipFactory is **free and open source** (MIT License). This guide is for people who have never coded. Follow the steps in order. It takes about **1 hour** the first time, and most of that is clicking "Next" on websites.
 
-> **Short on time?** Let an AI assistant do it. See [AI_SETUP.md](AI_SETUP.md).
+> **Easiest way: let an AI assistant do it.** Download the folder (Step 1), open it in **Antigravity** or **Claude Code**, and type **`/setup`**. It installs everything and tells you exactly what to click. Details: [AI_SETUP.md](AI_SETUP.md).
 
 ---
 

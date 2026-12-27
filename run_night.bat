@@ -2,6 +2,7 @@
 title ClipFactory (keep this window open)
 echo ClipFactory by Sky Developers - running. Keep this window open.
 cd /d "%~dp0"
+set "PATH=%LOCALAPPDATA%\Microsoft\WinGet\Links;%PATH%"
 set PYTHONUTF8=1
 rem single instance: daemon.lock is held by the running copy
 :loop

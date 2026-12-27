@@ -1,6 +1,7 @@
 @echo off
 title ClipFactory UPDATE
 cd /d "%~dp0"
+set "PATH=%LOCALAPPDATA%\Microsoft\WinGet\Links;%PATH%"
 echo Getting the newest ClipFactory version...
 echo (Your .env, secrets, config\config.yaml and data are never touched.)
 echo.

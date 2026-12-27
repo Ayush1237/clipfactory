@@ -1,6 +1,7 @@
 @echo off
 title ClipFactory GO
 cd /d "%~dp0"
+set "PATH=%LOCALAPPDATA%\Microsoft\WinGet\Links;%PATH%"
 if not exist "%~dp0.venv\Scripts\python.exe" (
   echo ClipFactory is not installed yet. Double-click SETUP.bat first.
   pause

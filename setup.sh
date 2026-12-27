@@ -2,6 +2,7 @@
 # ClipFactory setup for Mac / Linux.   Run:  bash setup.sh
 set -e
 cd "$(dirname "$0")"
+AUTO=""; [ "$1" = "--auto" ] && AUTO=1   # --auto: for AI assistants, never waits for input
 
 echo "== ClipFactory SETUP - by Sky Developers (one time, ~10-15 min) =="
 
@@ -40,6 +41,7 @@ echo "[5/5] Settings file ready (.env). GO step 1 creates config/config.yaml."
 
 echo
 echo "SETUP DONE. Next, connect your accounts:   .venv/bin/python GO.py"
+if [ -n "$AUTO" ]; then echo "NEXT: .venv/bin/python agent_setup.py status"; exit 0; fi
 read -r -p "Start the GO wizard now? [Y/n] " a
 case "$a" in [nN]*) exit 0 ;; esac
 exec .venv/bin/python GO.py
