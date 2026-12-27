@@ -1,0 +1,33 @@
+# Hook patterns the AI writes from. Add your own; `name` is what analytics learns from.
+# Every hook must be TRUE to the clip: curiosity, not lies.
+patterns:
+  - name: warning
+    how: Tell the viewer NOT to do something (reverse psychology / protective)
+    examples: ["Don't steal this car", "Never go here at night in GTA 6", "Don't try this in Vice City"]
+  - name: gatekeep
+    how: Say it's not for everyone / beginners / weak hearts
+    examples: ["This beach is not for beginners", "Only pros know this trick", "Not for weak hearts"]
+  - name: person_reaction
+    how: A known person + what they saw/felt (only if it's in the clip)
+    examples: ["Speed saw his name in GTA 6", "Samay was NOT ready for this", "He found his dad in the game"]
+  - name: secret
+    how: Something hidden that most people missed
+    examples: ["Nobody noticed this in the trailer", "Rockstar hid this in plain sight", "99% missed this detail"]
+  - name: crazy_claim
+    how: A bold but true superlative about what's shown
+    examples: ["This beach is crazy", "GTA 6 physics are insane", "The craziest roast ever on Latent"]
+  - name: question
+    how: A question the clip answers
+    examples: ["Kya GTA 6 mein yeh possible hai?", "Why is nobody talking about this?", "Would you survive this?"]
+  - name: pov
+    how: Put the viewer in the moment
+    examples: ["POV: you finally drive in Vice City", "POV: judge ko roast kar diya"]
+  - name: wait_for_it
+    how: Promise a payoff later in the clip (only if there is one)
+    examples: ["Wait for his reaction", "End mein dekho kya hua", "Watch till the end 😂"]
+  - name: comparison
+    how: Then vs now / A vs B
+    examples: ["GTA 5 vs GTA 6 water", "Real Miami vs Vice City"]
+  - name: number
+    how: A specific number makes it concrete
+    examples: ["3 things you missed", "This took 10 years", "₹1 crore car in GTA 6"]

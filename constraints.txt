@@ -1,0 +1,11 @@
+# Known-good versions of the compiled libraries (tested together on Windows 11 + Python 3.12).
+# SETUP.bat / setup.sh / UPDATE.bat install with "-c constraints.txt".
+# yt-dlp is NOT pinned on purpose: YouTube changes often and ClipFactory updates it weekly.
+numpy==2.5.5
+av==13.1.0
+ctranslate2==4.9.0
+faster-whisper==1.2.1
+onnxruntime==1.32.0
+opencv-python-headless==4.14.0.94
+pillow==13.0.0
+tokenizers==0.23.3

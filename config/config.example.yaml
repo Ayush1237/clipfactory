@@ -1,0 +1,191 @@
+# ClipFactory config. Copy to config/config.yaml and tune. ${VARS} come from .env
+# Everything marked TUNE is safe to change any time; restart the daemon after editing.
+timezone: Asia/Kolkata
+dry_run: ${DRY_RUN}            # true => nothing is posted; posts are written to data/outbox/
+active_profiles: [gta6]        # Telegram /profile on|off overrides this at runtime
+notify_each_post: false        # Telegram ping for every post (live posts always ping)
+
+paths:
+  data: data
+  # secrets: secrets           # where tokens are stored (default ./secrets)
+
+accounts:
+  - id: ig_main
+    platform: instagram
+    ig_user_id: ${IG_MAIN_USER_ID}
+    token: ${IG_MAIN_TOKEN}
+    profiles: [gta6]
+    persona: "Hype GTA 6 news page. Short punchy Hinglish, emojis ok, never fake claims."   # TUNE (LLM tone)
+    caption_lang: hinglish          # TUNE: hinglish | hindi | english | source | none
+    highlight_color: "&H0000E5FF"   # TUNE: ASS &HAABBGGRR (this is yellow)
+    voice: false                    # TUNE: AI Hinglish voice reads the hook at the start
+    edit_style: reaction_pro        # TUNE: clean | reaction_pro (cam-on-top stack, pop captions, zooms, outro)
+    cta: "Follow for daily GTA 6 updates"
+    daily_target: 10
+    slots: ["08:30","10:15","12:00","13:30","15:00","17:00","18:30","20:00","21:30","23:00"]   # TUNE (IST)
+    branding:
+      bio_suggestion: "🎮 Daily GTA 6 news & secrets | Hinglish | Credits to creators"
+  - id: ig_second
+    platform: instagram
+    ig_user_id: ${IG_SECOND_USER_ID}
+    token: ${IG_SECOND_TOKEN}
+    profiles: [gta6, funny_clips]
+    persona: "Funny clips page for Indian Gen-Z. Hinglish, casual, meme tone."
+    caption_lang: hinglish
+    highlight_color: "&H0066FF33"   # green
+    voice: true
+    cta: "Follow for daily funny clips"
+    daily_target: 10
+    slots: ["09:00","11:00","12:45","14:15","16:00","17:45","19:15","20:45","22:15","23:30"]
+  - id: yt_main
+    platform: youtube
+    profiles: [gta6]
+    persona: "GTA 6 Shorts channel. Clear English titles with a Hindi hook."
+    caption_lang: hinglish
+    highlight_color: "&H003C3CFF"   # red
+    voice: false
+    cta: "Subscribe for daily GTA 6"
+    category_id: 20                 # Gaming
+    daily_target: 6                 # raise to 10 after the YouTube quota increase
+    slots: ["09:30","12:30","15:30","18:30","20:30","22:30"]
+    branding:
+      title: "GTA 6 Daily"
+      tagline: "Every new GTA 6 detail, every day"
+      channel_description: "Daily GTA 6 news, trailer breakdowns and the best moments from top creators (credited)."
+      more_line: "More GTA 6 Shorts 👉 check the playlist on my channel"
+
+schedule:
+  production_every_min: 30
+  publish_every_min: 3
+  jitter_min: 7                       # random ±minutes on each slot (looks human)
+  max_per_source_per_day: 3           # TUNE: max clips from one video per account per day
+  min_hours_between_same_source: 3
+  min_hours_same_clip_other_account: 6
+  inventory_target_days: 1.5          # discovery pauses if more than 2x this is waiting
+
+discovery:
+  min_source_s: 120
+  max_source_s: 14400
+  scout_queries_per_day: 2            # each search costs 100 YouTube units
+
+download:
+  max_per_run: 2
+  cookiefile: null                    # path to cookies.txt if YouTube asks to sign in
+  cookies_from_browser: auto          # on "confirm you're not a bot": retry with Firefox/Edge/Chrome login cookies
+
+transcription:
+  engine: faster-whisper
+  model: small                        # TUNE: small (laptop) | medium | large-v3 (GPU)
+  device: auto
+  max_full_minutes: 45                # longer videos: only hot windows are transcribed
+
+editing:
+  lengths: [22, 30, 45, 58]           # TUNE: candidate clip lengths (seconds)
+  min_len: 12
+  max_len: 59
+  layout: auto                        # TUNE: auto | blur_fill | center_crop | facecam_split | stack_letterbox
+  style: clean                        # default edit style (accounts/profiles can set edit_style)
+
+edit_styles:                          # TUNE: override or add styles. Keys below are all optional.
+  reaction_pro:
+    layout: stack_letterbox           # black bars, streamer cam on top, gameplay below, seam line
+    captions: reveal                  # words appear one by one and build the sentence
+    caption_y: 960                    # on the seam between cam and gameplay
+    caption_size: 74
+    max_words: 7                      # words per caption phrase (2 lines)
+    glow: true                        # glow behind colour-popped keywords
+    palette: ["&H0033FF66", "&H0000E5FF", "&H00FFEE33", "&H003C3CFF"]   # green, yellow, cyan, red
+    punch_zooms: 2                    # punch-in zooms on the loudest reactions
+    flash: true                       # quick white flash on the first punch
+    grade: true                       # punchier contrast/saturation + sharpen
+    outro: true                       # end card with the LLM's outro title (e.g. "WATKINS LEGACY")
+    hook: false                       # no 2.6s hook box. The headline below carries the hook instead
+    headline: true                    # hook stays on screen the whole clip, in the top black bar
+    headline_y: 140
+
+captions:
+  font: Montserrat                    # TUNE: drop .ttf files in assets/fonts/
+  size: 80
+  y: 1250                             # vertical position (1920 tall); keep below 1450 (IG UI)
+
+render:
+  preset: veryfast                    # TUNE: ultrafast (weak laptop) .. medium (better quality)
+  crf: 20
+  max_clips_per_run: 6
+
+music:
+  enabled: false                      # put royalty-free .mp3 files in assets/music/
+
+review:                               # AI reviewer/editor (Gemini looks at frames before posting)
+  enabled: true
+  min_score: 6                        # TUNE: 1-10. Below this a clip is re-edited once, then dropped
+  max_calls_per_day: 30               # one call reviews ALL clips of a source video
+  sources_per_run: 3
+
+hooks:                                # hook engine: config/hooks.yaml (patterns) + config/swipe_hooks.txt (your examples)
+  candidates: 5                       # hooks written per clip (same AI call, no extra cost)
+
+approval:
+  enabled: false                      # TUNE: true for the first days (Telegram ✅/❌), or /approve on
+  auto_after_hours: 0                 # 6 = reels scoring 8+ post by themselves after 6h without your tap (/autoapprove)
+  auto_min_score: 8
+
+growth:
+  warmup: true                        # new page: 4/day in week 1, 6 in week 2, 8 in week 3, then daily_target
+  ramp: [4, 6, 8]
+
+metadata:
+  max_hashtags: 5                     # Instagram counts at most 5 hashtags per post (since Dec 2025)
+
+llm:
+  provider: gemini
+  model_fast: gemini-flash-latest     # check the current Flash model name in Google AI Studio
+
+budgets:                              # daily caps
+  youtube_units: 9500
+  llm_calls: 60
+
+instagram:
+  api_host: https://graph.instagram.com
+  api_version: v26.0                  # older than v24 is upgraded automatically
+
+youtube:
+  force_privacy: null                 # "private" until your API project passes the audit
+
+safety:
+  require_rights_basis: true          # keep true. See docs/COMPLIANCE.md
+  max_clips_per_source: 5
+  banned_words: ["official trailer leak", "confirmed by rockstar"]
+
+storage:                              # keeps your laptop disk clean (runs hourly)
+  max_gb: 15                          # TUNE: hard cap for data/
+  min_free_gb: 20                     # emergency cleanup below this
+  delete_source_after_render: true
+  source_max_hours: 24
+  render_keep_hours_after_post: 0
+  unposted_render_max_days: 3
+  preview_days: 7
+  r2_keep_days: 3
+
+live:
+  enabled: true
+  check_every_min: 5
+  max_concurrent: 1                   # 1 on a laptop, 2+ on a server
+  buffer_minutes: 20
+  trigger_threshold: 2.5              # TUNE: lower = more live clips, higher = only big moments
+  min_gap_min: 8
+  max_posts_per_stream_per_account: 3
+  hooks: ["🔴 LIVE abhi ho gaya yeh", "Live stream ka best moment", "Chat went crazy 😂"]
+
+branding:
+  covers: true
+  first_comment: true
+  playlists: true
+  auto_banner: false                  # false = preview on Telegram, tap ✅ to apply
+  first_comments: ["Tumhe kya laga? 👇", "Part 2 chahiye? Comment karo 🔥"]
+
+cloud_publish:                         # reels go live even when the laptop is OFF (needs CRONJOB_API_KEY in .env)
+  enabled: true                       # only active when the key is set
+  ahead_hours: 22                     # upload this far ahead (Instagram keeps an upload 24 h)
+  grace_min: 10                       # after a slot, wait this long before checking / publishing it ourselves
+  max_per_run: 6

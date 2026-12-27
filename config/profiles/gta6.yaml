@@ -1,0 +1,38 @@
+name: gta6
+description: "GTA 6 news, trailer breakdowns, gameplay discoveries, theories, funny moments"
+language_hint: null            # auto-detect (mix of en/hi creators)
+caption_lang: hinglish         # account setting overrides
+keywords: ["GTA 6", "GTA VI", "GTA 6 gameplay", "GTA 6 trailer", "GTA 6 map", "GTA 6 hindi"]
+moment_hints: >
+  New reveals or details nobody noticed, map/location comparisons, price/release info,
+  strong opinions, funny reactions, jaw-drop gameplay, before/after comparisons.
+moment_hints_keywords: ["leak", "trailer", "map", "vice city", "lucia", "jason", "release", "price", "detail", "secret", "easter egg"]
+
+allowed_channels:
+  # Only these are auto-clipped. Fill in real channel IDs (youtube.com/channel/UC...).
+  # - channel_id: UCxxxxxxxxxxxxxxxxxxxxxx
+  #   name: "Creator Name"
+  #   rights_basis: clipping_campaign     # own | permission | clipping_campaign | cc_by
+  #   proof: "https://whop.com/... campaign page"
+  #   campaign_rules: "tag @creator, #ad not needed, 15-60s"
+  #   live: true                          # watch this creator's live streams (P13)
+
+discovery:
+  published_within_hours: 72
+  min_views: 20000
+  max_new_sources_per_day: 6
+
+layout: auto
+playlist_title: "GTA 6 Shorts"
+fallback_hooks:
+  - "GTA 6 ka yeh detail dekha?"
+  - "Rockstar ne yeh chupaya tha?"
+  - "Yeh GTA 6 mein sach mein hai"
+  - "Vice City is INSANE"
+hashtags:
+  core: ["#gta6", "#gtavi", "#gta6news"]
+  pool: ["#gaming", "#rockstargames", "#vicecity", "#gtaonline", "#gamingreels", "#gta6trailer", "#indiangamer", "#gamingindia", "#ps5", "#xbox"]
+caption_templates:
+  - "{hook} 🔥\n\n{title}\n\nFollow for daily GTA 6 updates 🎮\n🎥 Credit: {channel}"
+  - "{hook} 👀\n\nComment karo tumhe kya laga 👇\n🎥 Credit: {channel}"
+  - "{title}\n\n{hook}\n\nSave this for later 📌\n🎥 Credit: {channel}"

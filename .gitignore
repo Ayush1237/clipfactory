@@ -1,0 +1,23 @@
+# your private stuff: never commit
+.env
+secrets/
+config/config.yaml
+cookies*.txt
+data/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# backups, update packs, generated test media
+.backup/
+backups/
+_update/
+*.zip
+*.log
+tests/fixtures/*.mp4
+tests/fixtures/*.mp3

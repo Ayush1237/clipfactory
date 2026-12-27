@@ -1,0 +1,30 @@
+name: funny_clips
+description: "Comedy / podcast / stand-up clips: punchlines, reactions, savage one-liners"
+language_hint: hi
+caption_lang: hinglish
+keywords: ["funny podcast moments", "stand up comedy hindi", "funny reactions"]
+moment_hints: >
+  Punchlines and the laugh right after, host/guest reactions, savage one-liners, awkward silences
+  that break into laughter. Avoid clips that only work with long context.
+moment_hints_keywords: ["funny", "roast", "laugh", "joke", "reaction"]
+
+# Add ONLY creators who gave you permission or run an official clipping campaign (see docs/COMPLIANCE.md).
+allowed_channels: []
+
+discovery:
+  published_within_hours: 168
+  min_views: 50000
+  max_new_sources_per_day: 3
+
+layout: center_crop
+playlist_title: "Funny Moments"
+fallback_hooks:
+  - "Yeh roast next level tha 😂"
+  - "Sab shock ho gaye"
+  - "Isko kehte hain savage"
+hashtags:
+  core: ["#comedy", "#funnyreels"]
+  pool: ["#standupcomedy", "#roast", "#hindicomedy", "#desimemes", "#comedyreels", "#podcastclips"]
+caption_templates:
+  - "{hook} 😂\n\nTag that one friend 👇\n🎥 Credit: {channel}"
+  - "{title} 💀\n\nFollow for daily funny clips\n🎥 Credit: {channel}"
